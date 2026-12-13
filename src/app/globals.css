@@ -70,10 +70,17 @@ a:hover {
 }
 
 /* Foco visible y consistente (WCAG 2.4.7) */
+/* Prueba de contraste: el amarillo solo (#f2b300) da 1.9:1 sobre blanco y no cumple 1.4.11.
+   Solución: anillo de dos tonos — azul oscuro (14:1 sobre blanco) + halo amarillo (6.5:1 sobre el header). */
 :focus-visible {
-  outline: 3px solid var(--foco);
+  outline: 3px solid var(--azul-900);
   outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--foco);
   border-radius: 4px;
+}
+.header :focus-visible {
+  outline-color: var(--foco);
+  box-shadow: none;
 }
 main:focus {
   outline: none;
