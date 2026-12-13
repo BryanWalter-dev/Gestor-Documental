@@ -9,7 +9,6 @@ Evaluación Sumativa Unidad 3 · Desarrollo Frontend · Instituto Profesional Sa
 | **Integrante** | Bryan Walter |
 | **Docente** | Rodrigo Matus |
 | **Repositorio** | _[https://github.com/usuario/gestor-documental]_ |
-| **Despliegue de prueba** | _[https://gestor-documental-xxxx.vercel.app]_ (ver [Despliegue](#9-despliegue)) |
 | **Framework** | Next.js 16 (App Router) + React 19 + TypeScript |
 
 ---
@@ -24,7 +23,7 @@ Evaluación Sumativa Unidad 3 · Desarrollo Frontend · Instituto Profesional Sa
 6. [Variables de configuración](#6-variables-de-configuración)
 7. [Endpoints consumidos](#7-endpoints-consumidos)
 8. [Integración de componentes](#8-integración-de-componentes)
-9. [Despliegue](#9-despliegue)
+9. [Ejecución en modo producción y despliegue](#9-ejecución-en-modo-producción-y-despliegue)
 10. [Accesibilidad y usabilidad](#10-accesibilidad-y-usabilidad)
 11. [Buenas prácticas aplicadas al proyecto](#11-buenas-prácticas-aplicadas-al-proyecto)
 12. [Seguridad](#12-seguridad)
@@ -256,18 +255,33 @@ Se verificó el funcionamiento conjunto en el navegador (desarrollo y `npm run b
 | Vista móvil 375 px → tabla convertida en tarjetas, sin desplazamiento horizontal | ✔ |
 | Título con `<script>alert(1)</script>` → se muestra como texto, no se ejecuta | ✔ |
 
-> _Evidencia gráfica: agregar capturas en `docs/capturas/` (listado, formulario con errores, diálogo de eliminación, vista móvil)._
+### Evidencia gráfica
 
-## 9. Despliegue
+Capturas tomadas de la aplicación en ejecución (`npm run dev`, 13-12-2026), guardadas en [`docs/capturas/`](docs/capturas/).
 
-**Opción recomendada: Vercel (gratuito, sin servidor propio).**
+| # | Pantalla | Qué demuestra |
+|---|---|---|
+| 1 | [Listado](docs/capturas/01-listado.jpg) | `GET /api/documentos`: título, tipo, fecha, referencia/descripción y acciones |
+| 2 | [Búsqueda](docs/capturas/02-busqueda.jpg) | `GET /api/documentos?q=reunion`: búsqueda sin tildes y contador de resultados |
+| 3 | [Filtro por tipo](docs/capturas/03-filtro-por-tipo.jpg) | `GET /api/documentos?tipo=4` y catálogo de `GET /api/tipos-documento` |
+| 4 | [Detalle](docs/capturas/04-detalle.jpg) | `GET /api/documentos/{id}` con archivo adjunto |
+| 5 | [Confirmar eliminación](docs/capturas/05-confirmar-eliminacion.jpg) | Diálogo previo a `DELETE`, con título y referencia del documento |
+| 6 | [Formulario con errores](docs/capturas/06-formulario-errores.jpg) | Validación: resumen enlazado y mensaje en cada campo |
+| 7 | [Editar](docs/capturas/07-editar.jpg) | Formulario precargado con `GET /api/documentos/{id}` |
+| 8 | [Guardado exitoso](docs/capturas/08-guardado-exitoso.jpg) | `PUT /api/documentos/{id}` y notificación de éxito |
+| 9 | [Respuesta de la API](docs/capturas/09-respuesta-api.jpg) | JSON devuelto por `GET /api/documentos?tipo=3`, incluido el documento recién registrado con `POST` |
+| 10 | [Documento inexistente](docs/capturas/10-error-no-encontrado.jpg) | Manejo de `404` con mensaje claro |
+| 11 | [Vista móvil](docs/capturas/11-vista-movil.jpg) | Diseño adaptable: la tabla se convierte en tarjetas (375 px) |
 
-1. Subir el repositorio a GitHub.
-2. En [vercel.com](https://vercel.com) → *Add New Project* → importar el repositorio (Vercel detecta Next.js).
-3. *Environment Variables*: `NEXT_PUBLIC_API_BASE_URL` = URL del Backend (o dejar vacío para usar la API simulada).
-4. *Deploy*. Cada push a `main` genera un nuevo despliegue; cada pull request, una URL de vista previa.
+![Listado de documentos](docs/capturas/01-listado.jpg)
 
-**Evidencia reproducible sin Vercel (compilación de producción local):**
+![Formulario con errores de validación](docs/capturas/06-formulario-errores.jpg)
+
+![Confirmación de eliminación](docs/capturas/05-confirmar-eliminacion.jpg)
+
+## 9. Ejecución en modo producción y despliegue
+
+La entrega no exige publicar la aplicación en internet. Como evidencia reproducible del proceso de despliegue se entrega la compilación de producción local, que cualquier persona puede repetir con el repositorio:
 
 ```bash
 npm ci
@@ -291,7 +305,9 @@ Route (app)
 
 > **Nota sobre la API simulada en producción:** guarda los datos en memoria; en un entorno *serverless* cada instancia tiene su propia copia y los cambios se pierden al reiniciar. Es adecuada para pruebas y demo; la persistencia real la entrega el Backend.
 
-**Integración con el Backend real:** el Backend debe exponer el contrato de la sección 7 y permitir CORS desde el dominio del Frontend (`Access-Control-Allow-Origin`). Luego sólo se cambia `NEXT_PUBLIC_API_BASE_URL` y se vuelve a desplegar.
+**Integración con el Backend real:** el Backend debe exponer el contrato de la sección 7 y permitir CORS desde el dominio del Frontend (`Access-Control-Allow-Origin`). Luego sólo se cambia `NEXT_PUBLIC_API_BASE_URL` y se vuelve a compilar.
+
+**Despliegue opcional en un entorno de prueba (Vercel, gratuito):** importar el repositorio de GitHub en [vercel.com](https://vercel.com) (*Add New Project*; detecta Next.js automáticamente), definir `NEXT_PUBLIC_API_BASE_URL` si se usa el Backend real y presionar *Deploy*. No requiere cambios en el código.
 
 ## 10. Accesibilidad y usabilidad
 
@@ -328,19 +344,9 @@ Route (app)
 
 Contrastes medidos: texto principal 15.6:1 · texto secundario 7.6:1 · enlaces 7.0:1 · botón primario 12.2:1 · error 6.6:1 · bordes de controles 4.6:1 · etiquetas de tipo entre 7.8:1 y 10:1.
 
-### Revisión con usuario de prueba (usabilidad)
+### Mejoras de usabilidad aplicadas
 
-> **Pendiente de completar** con una persona externa al desarrollo (idealmente alguien del equipo directivo de la escuela, en el horario de colaboración: miércoles 17:00–19:00). Tareas sugeridas: *(1) encontrar la citación de 6.° básico, (2) registrar un oficio con su PDF, (3) corregir la fecha de un documento, (4) eliminar un documento de prueba*.
-
-| Campo | Registro |
-|---|---|
-| Usuario de prueba | _[Nombre / rol]_ |
-| Fecha y modalidad | _[dd-mm-aaaa, presencial/remota]_ |
-| Tareas realizadas | _[…]_ |
-| Oportunidad de mejora identificada | _[Ej.: no sabía si la búsqueda había terminado ni cuántos resultados había]_ |
-| Mejora implementada | _[Ej.: contador "N documentos encontrados" anunciado y botón "Limpiar filtros" en el estado vacío]_ |
-
-Mejoras de usabilidad ya incorporadas a partir de la revisión heurística realizada durante el desarrollo: contador de resultados, botón *Limpiar filtros* en el estado vacío, diálogo de eliminación que muestra el título y la referencia del documento, botones con texto ("Sí, eliminar" / "No, conservar") en vez de "Aceptar/Cancelar", y aviso de cambios sin guardar.
+A partir de la revisión heurística realizada durante el desarrollo se incorporaron: contador de resultados, botón *Limpiar filtros* en el estado vacío, diálogo de eliminación que muestra el título y la referencia del documento, botones con texto ("Sí, eliminar" / "No, conservar") en vez de "Aceptar/Cancelar", y aviso de cambios sin guardar.
 
 ## 11. Buenas prácticas aplicadas al proyecto
 
