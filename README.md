@@ -5,8 +5,9 @@ Evaluación Sumativa Unidad 3 · Desarrollo Frontend · Instituto Profesional Sa
 
 | | |
 |---|---|
-| **Equipo** | _[Nombre del equipo]_ |
-| **Integrantes** | _[Integrante 1]_ · _[Integrante 2]_ · _[Integrante 3]_ |
+| **Equipo** | Bryan Walter (trabajo individual) |
+| **Integrante** | Bryan Walter |
+| **Docente** | Rodrigo Matus |
 | **Repositorio** | _[https://github.com/usuario/gestor-documental]_ |
 | **Despliegue de prueba** | _[https://gestor-documental-xxxx.vercel.app]_ (ver [Despliegue](#9-despliegue)) |
 | **Framework** | Next.js 16 (App Router) + React 19 + TypeScript |
@@ -329,7 +330,7 @@ Contrastes medidos: texto principal 15.6:1 · texto secundario 7.6:1 · enlaces 
 
 ### Revisión con usuario de prueba (usabilidad)
 
-> **Completar por el equipo** con una persona externa al desarrollo (idealmente alguien del equipo directivo de la escuela, en el horario de colaboración: miércoles 17:00–19:00). Tareas sugeridas: *(1) encontrar la citación de 6.° básico, (2) registrar un oficio con su PDF, (3) corregir la fecha de un documento, (4) eliminar un documento de prueba*.
+> **Pendiente de completar** con una persona externa al desarrollo (idealmente alguien del equipo directivo de la escuela, en el horario de colaboración: miércoles 17:00–19:00). Tareas sugeridas: *(1) encontrar la citación de 6.° básico, (2) registrar un oficio con su PDF, (3) corregir la fecha de un documento, (4) eliminar un documento de prueba*.
 
 | Campo | Registro |
 |---|---|
@@ -339,14 +340,14 @@ Contrastes medidos: texto principal 15.6:1 · texto secundario 7.6:1 · enlaces 
 | Oportunidad de mejora identificada | _[Ej.: no sabía si la búsqueda había terminado ni cuántos resultados había]_ |
 | Mejora implementada | _[Ej.: contador "N documentos encontrados" anunciado y botón "Limpiar filtros" en el estado vacío]_ |
 
-Mejoras de usabilidad ya incorporadas a partir de la revisión heurística del equipo: contador de resultados, botón *Limpiar filtros* en el estado vacío, diálogo de eliminación que muestra el título y la referencia del documento, botones con texto ("Sí, eliminar" / "No, conservar") en vez de "Aceptar/Cancelar", y aviso de cambios sin guardar.
+Mejoras de usabilidad ya incorporadas a partir de la revisión heurística realizada durante el desarrollo: contador de resultados, botón *Limpiar filtros* en el estado vacío, diálogo de eliminación que muestra el título y la referencia del documento, botones con texto ("Sí, eliminar" / "No, conservar") en vez de "Aceptar/Cancelar", y aviso de cambios sin guardar.
 
 ## 11. Buenas prácticas aplicadas al proyecto
 
 | # | Buena práctica | Propósito | Forma de aplicación | Ejemplo / ubicación |
 |---|---|---|---|---|
 | 1 | **Estructura de carpetas por responsabilidad** | Encontrar rápido cada pieza y escalar sin desorden | Rutas en `app/`, UI genérica en `components/ui`, dominio en `components/documentos`, pantallas en `components/vistas`, datos en `hooks/` y `lib/api/`, código sólo servidor en `server/` | Ver [Estructura](#3-estructura-del-proyecto) |
-| 2 | **Nomenclatura consistente** | Código legible para todo el equipo | Componentes en `PascalCase`, hooks con prefijo `use`, archivos de ruta según convención de Next (`page.tsx`, `route.ts`); dominio en español, alineado al lenguaje de la escuela | `DocumentForm.tsx`, `useTiposDocumento.ts` |
+| 2 | **Nomenclatura consistente** | Código legible para quien mantenga o continúe el proyecto | Componentes en `PascalCase`, hooks con prefijo `use`, archivos de ruta según convención de Next (`page.tsx`, `route.ts`); dominio en español, alineado al lenguaje de la escuela | `DocumentForm.tsx`, `useTiposDocumento.ts` |
 | 3 | **Separación de responsabilidades (capa de servicios)** | Cambiar el Backend sin tocar componentes | Los componentes no usan `fetch`; llaman a funciones de `lib/api/documentos.ts`, que usan un único `request()` | `src/lib/api/` |
 | 4 | **Reutilización de componentes** | Menos código duplicado y comportamiento uniforme | `DocumentForm` sirve para crear y editar; `StatusMessage` para carga/vacío/error en todas las pantallas; `ConfirmDialog` es genérico | `components/ui/`, `FormularioDocumentoView.tsx` |
 | 5 | **Componentes controlados y estado mínimo** | Una sola fuente de verdad, menos errores de sincronización | `DocumentFilters` no tiene estado propio; el estado "cargando" se **deriva** de la clave de la petición en vez de guardarse | `DocumentFilters.tsx`, `useDocumentos.ts` |
@@ -430,33 +431,30 @@ Mejoras de usabilidad ya incorporadas a partir de la revisión heurística del e
 | `feature/crud-documentos` | Listado, filtros, detalle, formulario, eliminación, vistas y rutas (incluye las soluciones de los problemas técnicos 1–3) |
 | `fix/accesibilidad-foco` | Mejora de contraste del indicador de foco (prueba A1) |
 | `docs/readme` | Documentación |
+| `fix/alineacion-acciones` | Alineación de los botones de la columna Acciones en pantallas anchas y medianas |
 
 - **Convención de commits** (Conventional Commits en español): `feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `chore:`.
 - Ver historial: `git log --oneline --graph --all`.
-- **Flujo recomendado para el equipo:** cada integrante crea su rama desde `main`, abre un *pull request* en GitHub, otro integrante revisa, se corre `npm run lint && npm run build` y se integra. Conservar capturas de PR/merges/conflictos resueltos como evidencia.
+- **Flujo de trabajo (individual):** cada funcionalidad se desarrolla en su propia rama desde `main`; antes de integrarla se ejecuta `npm run lint && npm run build` y se integra con `git merge --no-ff`, de modo que el historial muestra qué se hizo en cada rama. Si el proyecto crece a un equipo, el mismo flujo se extiende con *pull requests* en GitHub y revisión cruzada.
 
-> _Completar por el equipo: enlace al repositorio y a los pull requests; distribución de tareas por integrante._
-
-| Integrante | Responsabilidades principales |
+| Integrante | Responsabilidades |
 |---|---|
-| _[Integrante 1]_ | _[Ej.: contrato de API, servicios y API simulada]_ |
-| _[Integrante 2]_ | _[Ej.: componentes de UI, accesibilidad y estilos]_ |
-| _[Integrante 3]_ | _[Ej.: formularios, validaciones, documentación y despliegue]_ |
+| Bryan Walter | Todas: análisis del caso, diseño de componentes, contrato de API y API simulada, interfaz y estilos, accesibilidad, seguridad, optimizaciones, pruebas, documentación y despliegue |
 
 ## 16. Retrospectiva y mejora continua
 
 | # | Situación o problema | Mejora propuesta | Prioridad | Responsable propuesto | Acción a realizar |
 |---|---|---|---|---|---|
-| M1 | Cualquiera con la URL puede ver y modificar documentos institucionales | Autenticación del equipo directivo y roles (directora: todo; otros: lectura/registro) | **Alta** | _[Integrante 1]_ + equipo Backend | Definir endpoint `POST /api/auth/login` con cookie `HttpOnly`; proteger rutas con `proxy.ts` de Next; ocultar acciones según rol |
-| M2 | El archivo adjunto sólo envía sus metadatos; el binario aún no se almacena | Subida real del archivo (`multipart/form-data`) a almacenamiento del Backend y descarga desde el detalle | **Alta** | _[Integrante 3]_ + equipo Backend | Acordar `POST /api/documentos/{id}/archivo` y `GET …/archivo`; barra de progreso; antivirus en servidor |
-| M3 | Con cientos de documentos por año el listado crecerá sin límite | Paginación en servidor (`?pagina=&porPagina=`) y orden por columnas | Media | _[Integrante 2]_ | Extender el contrato `GET /api/documentos`; componente `Paginacion` accesible |
-| M4 | Búsqueda sólo por texto y tipo | Filtro por rango de fechas y por año escolar | Media | _[Integrante 2]_ | Agregar `desde`/`hasta` al contrato y dos `<input type="date">` en `DocumentFilters` |
-| M5 | Las pruebas son manuales | Pruebas automatizadas (Vitest + Testing Library para `validation.ts` y `DocumentForm`; axe para accesibilidad) | Media | _[Integrante 3]_ | Configurar Vitest y un *workflow* de GitHub Actions que ejecute lint, build y tests en cada PR |
-| ✅ M6 | El foco quedaba perdido al eliminar y el foco amarillo no se veía sobre blanco | Gestión de foco y anillo de foco de dos tonos | Alta | Equipo | **Implementada antes de la entrega** (ver A1–A3) |
+| M1 | Cualquiera con la URL puede ver y modificar documentos institucionales | Autenticación del equipo directivo y roles (directora: todo; otros: lectura/registro) | **Alta** | Bryan Walter + equipo Backend | Definir endpoint `POST /api/auth/login` con cookie `HttpOnly`; proteger rutas con `proxy.ts` de Next; ocultar acciones según rol |
+| M2 | El archivo adjunto sólo envía sus metadatos; el binario aún no se almacena | Subida real del archivo (`multipart/form-data`) a almacenamiento del Backend y descarga desde el detalle | **Alta** | Bryan Walter + equipo Backend | Acordar `POST /api/documentos/{id}/archivo` y `GET …/archivo`; barra de progreso; antivirus en servidor |
+| M3 | Con cientos de documentos por año el listado crecerá sin límite | Paginación en servidor (`?pagina=&porPagina=`) y orden por columnas | Media | Bryan Walter | Extender el contrato `GET /api/documentos`; componente `Paginacion` accesible |
+| M4 | Búsqueda sólo por texto y tipo | Filtro por rango de fechas y por año escolar | Media | Bryan Walter | Agregar `desde`/`hasta` al contrato y dos `<input type="date">` en `DocumentFilters` |
+| M5 | Las pruebas son manuales | Pruebas automatizadas (Vitest + Testing Library para `validation.ts` y `DocumentForm`; axe para accesibilidad) | Media | Bryan Walter | Configurar Vitest y un *workflow* de GitHub Actions que ejecute lint, build y tests en cada PR |
+| ✅ M6 | El foco quedaba perdido al eliminar y el foco amarillo no se veía sobre blanco | Gestión de foco y anillo de foco de dos tonos | Alta | Bryan Walter | **Implementada antes de la entrega** (ver A1–A3) |
 
 **Mejora implementada dentro del alcance:** M6 (accesibilidad de foco). Se eligió porque (1) afectaba directamente a usuarios de teclado y lector de pantalla, (2) era un incumplimiento WCAG medible (1.87:1 < 3:1) y (3) podía resolverse en el Frontend sin depender del Backend. M1 y M2 son más prioritarias para producción, pero requieren definiciones conjuntas con el equipo Backend.
 
-**Cómo se tomó la decisión y participación del equipo:** _[Completar: p. ej., reunión de retrospectiva de 30 min con la técnica "Qué funcionó / Qué mejorar / Acciones"; cada integrante propuso oportunidades, se votó por impacto y esfuerzo (matriz 2×2) y se asignaron responsables.]_
+**Cómo se tomó la decisión y participación:** el proyecto se desarrolló de forma individual (Bryan Walter), por lo que la retrospectiva también fue individual. Las oportunidades de mejora salieron de las pruebas del propio proyecto (pruebas en el navegador, prueba de accesibilidad A1–A3 y pruebas de la API) y de lo que el caso del cliente deja pendiente. Para priorizarlas se usaron tres criterios: impacto en el equipo directivo, si era un incumplimiento medible (por ejemplo WCAG) y si se podía resolver sólo en el Frontend dentro del plazo. Las mejoras que dependen del Backend (M1, M2) quedan planificadas para coordinarlas con ese proyecto.
 
 ## 17. Guion de la demostración
 
