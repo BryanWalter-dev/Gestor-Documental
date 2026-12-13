@@ -8,7 +8,7 @@ Evaluación Sumativa Unidad 3 · Desarrollo Frontend · Instituto Profesional Sa
 | **Equipo** | Bryan Walter (trabajo individual) |
 | **Integrante** | Bryan Walter |
 | **Docente** | Rodrigo Matus |
-| **Repositorio** | _[https://github.com/usuario/gestor-documental]_ |
+| **Repositorio** | https://github.com/BryanWalter-dev/Gestor-Documental |
 | **Framework** | Next.js 16 (App Router) + React 19 + TypeScript |
 
 ---
