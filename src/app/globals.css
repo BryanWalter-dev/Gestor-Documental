@@ -433,10 +433,30 @@ textarea:hover {
 .tabla time {
   white-space: nowrap;
 }
+/* Columna de acciones: se ajusta al ancho de sus botones y los mantiene en una sola fila */
+.tabla td:last-child,
+.tabla th:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
 .acciones {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 0.4rem;
+}
+.acciones .btn {
+  min-width: 4.5rem;
+}
+/* Pantallas medianas (tablet / notebook pequeño): botones apilados con el mismo ancho */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .acciones .btn {
+    width: 100%;
+  }
 }
 
 /* Diseño adaptable (WCAG 1.4.10 Reflow): la tabla se convierte en tarjetas */
@@ -480,6 +500,12 @@ textarea:hover {
   }
   .tabla__descripcion {
     max-width: none;
+  }
+  .tabla td:last-child {
+    width: 100%;
+  }
+  .acciones {
+    flex-wrap: wrap;
   }
 }
 
